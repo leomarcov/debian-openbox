@@ -361,7 +361,6 @@ issue="${issue}$(logo_${distro} | sed 's/\\/\\\\/g')"
 if [ "$show_userlist" = "true" ]; then
 	issue="${issue}"$'\n\n'"${S_B}Users${S_R}: "
 	for u in $(awk -F: '$3 >= 1000 && $1 != "nobody" {print $1}' /etc/passwd | tac); do 
-		[ "$u" = "rmi" ] && continue
 		# Red if lock user:
 		if [ "$mark_locked" = "true" ]; then
 			[ "$(passwd -S $u 2>/dev/null | cut -f2 -d" ")" = "L" ] && issue="${issue}${C_LR}"
